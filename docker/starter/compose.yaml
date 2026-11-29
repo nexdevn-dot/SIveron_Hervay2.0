@@ -1,0 +1,25 @@
+name: siveron-starter
+services:
+  dashboard:
+    image: siveron-starter:local
+    build:
+      context: ../..
+      dockerfile: docker/starter/Dockerfile
+    ports:
+      - "127.0.0.1:5555:5555"
+    volumes:
+      - workspace:/state
+    init: true
+    shm_size: "512mb"
+    restart: "no"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+volumes:
+  workspace:
