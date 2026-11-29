@@ -161,6 +161,24 @@ examples and relevant tests. The [catalog](../REUSABLE_COMPONENTS.md) distinguis
 small logic, adapter seams and application-coupled workflows; these modules are
 not a separately versioned public SDK.
 
+## Local model integration assessment (2026-10-25)
+
+The [llama.cpp API guide](../local-llm/README.md) covers a standalone local endpoint
+probe and proposed adapter requirements. Source inspection confirms BrainConfig
+accepts only Claude/Codex; an OpenAI-compatible endpoint is not currently a third
+provider. No runtime behavior, model allowlist or permissions changed.
+
+## Docker source starter (2026-10-25)
+
+[Starter build kit](../../docker/starter/README_DE.md) supplies a separate Compose
+recipe, neutral persistent-state bootstrap and Windows/POSIX launchers. It defaults
+to the dashboard with host-loopback publishing, a non-root user and isolated Docker
+volume; no host authentication directories are mounted. Initial sending remains
+paused and signals unconfirmed. Restart preserves private state. Bootstrap contracts
+are covered by `tests/test_docker_starter.py`. No Docker daemon is available on the
+preparation host: image build, container behavior, browser/Maps and platform support
+remain unverified. Existing application/model boundaries are unchanged.
+
 ## Database startup robustness (2026-10-25)
 
 Code inspected: StateManager startup now retries only transient SQLite lock errors
